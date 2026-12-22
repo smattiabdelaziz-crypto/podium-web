@@ -6,9 +6,7 @@ const DOSSIER_VUES = __DIR__ . '/../app/vues';
 /** Échappe une valeur avant de la mettre dans le HTML : < devient &lt;, etc. */
 function e(mixed $valeur): string
 {
-    // À FAIRE · étape 3 : e('<script>') → '&lt;script&gt;'   e(12) → '12'
-    //   Indice : htmlspecialchars(), comme dans le portfolio. Il veut du texte : (string) $valeur.
-    a_faire('e() dans bouchon/vue.php : étape 3');
+    return htmlspecialchars((string) $valeur, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**
@@ -17,13 +15,16 @@ function e(mixed $valeur): string
  */
 function rendre(string $vue, array $donnees = []): string
 {
-    // À FAIRE · étape 3, dans cet ordre :
-    //   1. extract($donnees);                     chaque clé devient une variable
-    //   2. ob_start();                            on met de côté ce qui va s'afficher
-    //   3. require DOSSIER_VUES . "/$vue.php";    la vue affiche son HTML
-    //   4. $contenu = ob_get_clean();             on récupère ce HTML dans $contenu
-    //   5. $titre = $donnees['titre'] ?? 'Podium';
-    //   6. recommencer 2 à 4 avec gabarit.php, et renvoyer le résultat.
-    // Étape 7 : remplacez les deux require par require chemin_vue($vue) et require chemin_vue('gabarit').
-    a_faire('rendre() dans bouchon/vue.php : étape 3');
+    // Les clés deviennent des variables sans écraser celles de la fonction.
+    extract($donnees, EXTR_SKIP);
+
+    // Capturer le HTML de la vue pour le placer dans le gabarit.
+    ob_start();
+    require DOSSIER_VUES . "/$vue.php";
+    $contenu = ob_get_clean();
+
+    $titre = $donnees['titre'] ?? 'Podium';
+    ob_start();
+    require DOSSIER_VUES . '/gabarit.php';
+    return ob_get_clean();
 }

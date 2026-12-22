@@ -5,17 +5,12 @@
 
 function accueil(array $requete): array
 {
-    // PROVISOIRE. Étape 3 : rendre('bientot', ['titre' => 'Accueil']).
-    // Étape 4 : plus de HTML ici. classement_equipes(), puis la vue 'accueil' (fournie) avec
-    //   'titre', 'nb_equipes' et 'leader' (l'équipe en tête).
-    return reponse('<h1>Tournoi Podium</h1><p>Bienvenue sur le site du tournoi.</p>');
+    return reponse(rendre('bientot', ['titre' => 'Accueil']));
 }
 
 function classement(array $requete): array
 {
-    // PROVISOIRE. Étape 3 : rendre('bientot', ['titre' => 'Classement']).
-    // Étape 4 : classement_equipes(), puis la vue 'classement'.
-    return reponse('<h1>Classement</h1><p>Bientôt ici.</p>');
+    return reponse(rendre('bientot', ['titre' => 'Classement']));
 }
 
 function fiche_equipe(array $requete, string $id): array
