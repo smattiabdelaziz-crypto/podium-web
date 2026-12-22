@@ -1,0 +1,20 @@
+/* Feuille de style du tournoi Podium, avec le menu en plus */
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto 40px; padding: 0 16px; color: #2b2b2b; }
+header { display: flex; align-items: center; gap: 24px; padding: 16px 0; border-bottom: 3px solid #8c1f1f; margin-bottom: 24px; }
+header strong { color: #8c1f1f; font-size: 1.3em; }
+nav a { color: #2b2b2b; margin-right: 16px; text-decoration: none; }
+nav a:hover { color: #8c1f1f; text-decoration: underline; }
+h1 { color: #8c1f1f; }
+table { border-collapse: collapse; width: 100%; }
+th { background: #8c1f1f; color: white; text-align: left; }
+th, td { padding: 8px 12px; border-bottom: 1px solid #ddd6cf; }
+td.num { text-align: right; }
+.leader { background: #f8f0e0; font-weight: bold; }
+.carte { display: inline-block; padding: 12px 20px; margin: 0 8px 8px 0; background: #f6eae8; }
+.erreurs { color: #b3261e; }
+form p { margin: 12px 0; }
+label { display: inline-block; width: 110px; }
+input { padding: 6px 8px; }
+button { background: #8c1f1f; color: white; border: 0; padding: 8px 16px; cursor: pointer; }
+footer { margin-top: 40px; color: #6b6b6b; font-size: 0.85em; }
+.rang-1 { background: #f8f0e0; font-weight: bold; }

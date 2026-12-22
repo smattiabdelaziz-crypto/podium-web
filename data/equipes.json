@@ -1,0 +1,8 @@
+[
+  {"id": 1, "nom": "Les Gones", "ville": "Lyon 1er", "victoires": 3, "nuls": 1, "defaites": 1},
+  {"id": 2, "nom": "Croix-Rousse FC", "ville": "Lyon 4e", "victoires": 2, "nuls": 1, "defaites": 2},
+  {"id": 3, "nom": "Gerland United", "ville": "Lyon 7e", "victoires": 4, "nuls": 0, "defaites": 1},
+  {"id": 4, "nom": "Les Canuts", "ville": "Lyon 4e", "victoires": 1, "nuls": 1, "defaites": 3},
+  {"id": 5, "nom": "Confluence Athletic", "ville": "Lyon 2e", "victoires": 2, "nuls": 2, "defaites": 1},
+  {"id": 6, "nom": "Part-Dieu Express", "ville": "Lyon 3e", "victoires": 1, "nuls": 3, "defaites": 1}
+]
