@@ -4,6 +4,6 @@
 return [
     ['GET', '/', 'accueil'],
     ['GET', '/equipes', 'classement'],
-    // À FAIRE · étape 5 : la fiche d'une équipe, /equipes/{id}
+    ['GET', '/equipes/{id}', 'fiche_equipe'],
     // À FAIRE · étape 6 : le formulaire, en GET et en POST sur /inscription
 ];

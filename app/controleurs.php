@@ -23,8 +23,12 @@ function classement(array $requete): array
 
 function fiche_equipe(array $requete, string $id): array
 {
-    // À FAIRE · étape 5 : une_equipe($id). null : page_404. Sinon : la vue 'equipe'.
-    a_faire('fiche_equipe() dans app/controleurs.php : étape 5');
+    $equipe = une_equipe($id);
+    if ($equipe === null) {
+        return page_404($requete['chemin']);
+    }
+
+    return reponse(rendre('equipe', ['titre' => $equipe['nom'], 'equipe' => $equipe]));
 }
 
 // Fourni.

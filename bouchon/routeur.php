@@ -10,10 +10,27 @@
  */
 function correspond(string $motif, string $chemin): ?array
 {
-    // À FAIRE · étape 5 : un morceau du motif entre accolades, comme {id}, accepte
-    //   n'importe quel morceau du chemin, et le range dans le tableau : ['id' => '3'].
-    //   Indices : str_starts_with(), str_ends_with(), substr($m, 1, -1).
-    return $motif === $chemin ? [] : null;
+    $morceaux = explode('/', $motif);
+    $valeurs = explode('/', $chemin);
+    if (count($morceaux) !== count($valeurs)) {
+        return null;
+    }
+
+    $parametres = [];
+    foreach ($morceaux as $i => $morceau) {
+        $valeur = $valeurs[$i];
+        if (str_starts_with($morceau, '{') && str_ends_with($morceau, '}')) {
+            if ($valeur === '') {
+                return null;
+            }
+            // Retirer les accolades pour obtenir le nom du paramètre.
+            $nom = substr($morceau, 1, -1);
+            $parametres[$nom] = $valeur;
+        } elseif ($morceau !== $valeur) {
+            return null;
+        }
+    }
+    return $parametres;
 }
 
 /** Parcourt la table des routes, renvoie [controleur, parametres] ou null. */

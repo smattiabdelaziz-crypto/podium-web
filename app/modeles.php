@@ -33,9 +33,12 @@ function classement_equipes(): array
 /** L'équipe qui a cet identifiant, ou null si elle n'existe pas. */
 function une_equipe(string $id): ?array
 {
-    // À FAIRE · étape 5 : parcourir classement_equipes().
-    //   Attention : $id arrive en texte ('3'), l'id du JSON est un nombre (3).
-    a_faire('une_equipe() dans app/modeles.php : étape 5');
+    foreach (classement_equipes() as $equipe) {
+        if ((string) $equipe['id'] === $id) {
+            return $equipe;
+        }
+    }
+    return null;
 }
 
 /** La liste des erreurs du formulaire. Liste vide : tout va bien. */

@@ -1,4 +1,19 @@
 <?php
 // Variables reçues : $equipe (avec 'points' et 'joues')
-// À FAIRE · étape 5 : le nom en <h1>, la ville, et un tableau Joués, V, N, D, Points.
-a_faire('la vue app/vues/equipe.php : étape 5');
+?>
+<h1><?= e($equipe['nom']) ?></h1>
+<p>Ville : <?= e($equipe['ville']) ?></p>
+<table>
+  <thead>
+    <tr><th>Joués</th><th>V</th><th>N</th><th>D</th><th>Points</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><?= e($equipe['joues']) ?></td>
+      <td><?= e($equipe['victoires']) ?></td>
+      <td><?= e($equipe['nuls']) ?></td>
+      <td><?= e($equipe['defaites']) ?></td>
+      <td><?= e($equipe['points']) ?></td>
+    </tr>
+  </tbody>
+</table>
