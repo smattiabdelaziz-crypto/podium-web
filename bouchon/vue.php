@@ -20,11 +20,11 @@ function rendre(string $vue, array $donnees = []): string
 
     // Capturer le HTML de la vue pour le placer dans le gabarit.
     ob_start();
-    require DOSSIER_VUES . "/$vue.php";
+    require chemin_vue($vue);
     $contenu = ob_get_clean();
 
     $titre = $donnees['titre'] ?? 'Podium';
     ob_start();
-    require DOSSIER_VUES . '/gabarit.php';
+    require chemin_vue('gabarit');
     return ob_get_clean();
 }

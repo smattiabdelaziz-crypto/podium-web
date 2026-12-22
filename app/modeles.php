@@ -27,6 +27,9 @@ function classement_equipes(): array
     }
 
     usort($equipes, fn($a, $b) => $b['points'] <=> $a['points']);
+    foreach ($equipes as $i => $equipe) {
+        $equipes[$i]['rang'] = $i + 1;
+    }
     return $equipes;
 }
 

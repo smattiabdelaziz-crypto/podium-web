@@ -12,12 +12,17 @@ const DOSSIER_CACHE = __DIR__ . '/../var/cache';
  */
 function expression(string $texte): string
 {
-    // À FAIRE · étape 7
-    //   'nom'          → '$nom'
-    //   'equipe.nom'   → "$equipe['nom']"
-    //   Indice : explode('.', $texte), le premier morceau devient la variable, les autres des clés.
-    //   Une expression qui contient autre chose que des lettres et des points : InvalidArgumentException.
-    a_faire('expression() dans bouchon/templates.php : étape 7');
+    // Seuls les noms et les accès par points sont autorisés.
+    if (!preg_match('/^[a-zA-Z]+(?:\.[a-zA-Z]+)*$/D', $texte)) {
+        throw new InvalidArgumentException('Expression de template invalide.');
+    }
+
+    $morceaux = explode('.', $texte);
+    $php = '$' . array_shift($morceaux);
+    foreach ($morceaux as $cle) {
+        $php .= "['$cle']";
+    }
+    return $php;
 }
 
 /**
@@ -31,16 +36,32 @@ function expression(string $texte): string
  */
 function compiler(string $source): string
 {
-    /* À FAIRE · étape 7. Chaque règle est un remplacement, avec preg_replace ou preg_replace_callback.
-         1. {# ... #}          → rien
-         2. {{ x }}            → '<?= e(' . expression('x') . ') ?>'
-            {{ x|raw }}        → '<?= ' . expression('x') . ' ?>'
-         3. {% for x in l %}   → '<?php foreach ($l as $x): ?>'     (et {% for k, v in l %})
-         4. {% if x %}, {% else %}, {% endif %}, {% endfor %}
-       Exemple pour la règle 2 :
-         $php = preg_replace_callback('/\{\{\s*(.+?)\s*\}\}/', fn($m) => '<?= e(' . expression($m[1]) . ') ?>', $php);
-    */
-    a_faire('compiler() dans bouchon/templates.php : étape 7');
+    $php = preg_replace('/\{#.*?#\}/s', '', $source);
+
+    // Les valeurs sont échappées par défaut. Réserver |raw au HTML déjà construit.
+    $php = preg_replace_callback('/\{\{\s*(.*?)\s*(\|raw)?\s*\}\}/', function ($m) {
+        $valeur = expression($m[1]);
+        if (isset($m[2])) {
+            return '<?= ' . $valeur . ' ?>';
+        }
+        return '<?= e(' . $valeur . ') ?>';
+    }, $php);
+
+    // La clé est facultative dans une boucle.
+    $boucle = '/\{%\s*for\s+(?:([a-zA-Z]+)\s*,\s*)?([a-zA-Z]+)\s+in\s+(.+?)\s*%\}/';
+    $php = preg_replace_callback($boucle, function ($m) {
+        $cle = $m[1] === '' ? '' : expression($m[1]) . ' => ';
+        $valeur = expression($m[2]);
+        $liste = expression($m[3]);
+        return '<?php foreach (' . $liste . ' as ' . $cle . $valeur . '): ?>';
+    }, $php);
+
+    $php = preg_replace_callback('/\{%\s*if\s+(.+?)\s*%\}/', function ($m) {
+        return '<?php if (' . expression($m[1]) . '): ?>';
+    }, $php);
+    $php = preg_replace('/\{%\s*else\s*%\}/', '<?php else: ?>', $php);
+    $php = preg_replace('/\{%\s*endif\s*%\}/', '<?php endif; ?>', $php);
+    return preg_replace('/\{%\s*endfor\s*%\}/', '<?php endforeach; ?>', $php);
 }
 
 /**

@@ -6,4 +6,4 @@
 - T04 — Classement — Terminée — T03. Afficher Gerland United en tête et vérifier le tri après changement du JSON.
 - T05 — Fiches — Terminée — T04. Ouvrir la fiche 3, renvoyer 404 pour 99 et abc.
 - T06 — Inscription — Terminée — T05. Vérifier les erreurs, la redirection 303 et l'absence de doublon après actualisation. Obtenir 15/18.
-- T07 — Templates — À faire — T06. Compiler le classement en cache, vérifier rang-1 et obtenir 18/18.
+- T07 — Templates — Terminée — T06. Compiler le classement en cache, vérifier rang-1 et obtenir 18/18.
