@@ -44,11 +44,29 @@ function une_equipe(string $id): ?array
 /** La liste des erreurs du formulaire. Liste vide : tout va bien. */
 function verifier_inscription(array $formulaire): array
 {
-    // À FAIRE · étape 6
-    //   - nom et ville obligatoires (pensez à trim()) ;
-    //   - nom de 30 caractères au plus (mb_strlen) ;
-    //   - pas deux fois la même équipe, majuscules comprises (mb_strtolower).
-    a_faire('verifier_inscription() dans app/modeles.php : étape 6');
+    $nom = trim($formulaire['nom'] ?? '');
+    $ville = trim($formulaire['ville'] ?? '');
+    $erreurs = [];
+
+    if (!mb_check_encoding([$nom, $ville], 'UTF-8')) {
+        $erreurs[] = 'Le nom et la ville doivent être en UTF-8.';
+    } elseif ($nom === '') {
+        $erreurs[] = 'Le nom est obligatoire.';
+    } elseif (mb_strlen($nom) > 30) {
+        $erreurs[] = 'Le nom est limité à 30 caractères.';
+    } else {
+        foreach (toutes_les_equipes() as $equipe) {
+            if (mb_strtolower($nom) === mb_strtolower($equipe['nom'])) {
+                $erreurs[] = 'Cette équipe est déjà inscrite.';
+                break;
+            }
+        }
+    }
+
+    if ($ville === '') {
+        $erreurs[] = 'La ville est obligatoire.';
+    }
+    return $erreurs;
 }
 
 /** Fourni. Ajoute une équipe sans match joué, et renvoie son identifiant. */

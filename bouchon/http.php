@@ -14,8 +14,11 @@ function reponse(string $contenu, int $statut = 200): array
 /** Demande au navigateur d'aller sur une autre adresse (code 303). */
 function redirection(string $adresse): array
 {
-    // À FAIRE · étape 6 : statut 303, un en-tête 'Location' qui contient l'adresse, un contenu vide.
-    a_faire('redirection() dans bouchon/http.php : étape 6');
+    return [
+        'statut' => 303,
+        'entetes' => ['Location' => $adresse],
+        'contenu' => '',
+    ];
 }
 
 /** La page renvoyée quand aucune route ne correspond. */

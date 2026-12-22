@@ -39,10 +39,21 @@ function formulaire_inscription(array $requete): array
 
 function inscrire(array $requete): array
 {
-    // À FAIRE · étape 6
-    //   - la saisie est dans $requete['formulaire'] ;
-    //   - verifier_inscription() renvoie la liste des erreurs ;
-    //   - des erreurs : réafficher la vue 'inscription' avec 'erreurs' et 'saisie', statut 422 ;
-    //   - aucune erreur : inscrire_equipe(), puis redirection('/equipes').
-    a_faire('inscrire() dans app/controleurs.php : étape 6');
+    $formulaire = $requete['formulaire'];
+    // Un champ POST peut aussi arriver sous forme de tableau.
+    $saisie = [
+        'nom' => is_string($formulaire['nom'] ?? null) ? $formulaire['nom'] : '',
+        'ville' => is_string($formulaire['ville'] ?? null) ? $formulaire['ville'] : '',
+    ];
+    $erreurs = verifier_inscription($saisie);
+    if ($erreurs) {
+        return reponse(rendre('inscription', [
+            'titre' => 'Inscrire une équipe',
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+        ]), 422);
+    }
+
+    inscrire_equipe($saisie['nom'], $saisie['ville']);
+    return redirection('/equipes');
 }
