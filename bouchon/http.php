@@ -4,9 +4,11 @@
 /** Une page HTML, avec son code de statut (200 par défaut). */
 function reponse(string $contenu, int $statut = 200): array
 {
-    // À FAIRE · étape 1. reponse('<h1>Salut</h1>') doit renvoyer :
-    //   ['statut' => 200, 'entetes' => ['Content-Type' => 'text/html; charset=utf-8'], 'contenu' => '<h1>Salut</h1>']
-    a_faire('reponse() dans bouchon/http.php : étape 1');
+    return [
+        'statut' => $statut,
+        'entetes' => ['Content-Type' => 'text/html; charset=utf-8'],
+        'contenu' => $contenu,
+    ];
 }
 
 /** Demande au navigateur d'aller sur une autre adresse (code 303). */

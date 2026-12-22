@@ -14,13 +14,13 @@ require __DIR__ . '/../app/controleurs.php';
 
 function traiter(array $requete): array
 {
-    // À FAIRE · étape 1 : renvoyer reponse(...) avec un <h1> qui affiche le chemin demandé.
     // À FAIRE · étape 2 : remplacer par le routeur.
     //   - $routes = require __DIR__ . '/../app/routes.php';
     //   - trouver($routes, methode, chemin) renvoie [$controleur, $parametres] ou null ;
     //   - null : renvoyer page_404(chemin) ;
     //   - sinon : renvoyer $controleur($requete, ...$parametres);
-    a_faire('traiter() dans public/index.php : étape 1');
+    $chemin = htmlspecialchars($requete['chemin'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return reponse("<h1>$chemin</h1>");
 }
 
 // Fourni : lit la vraie requête, appelle traiter(), envoie la réponse au navigateur.
