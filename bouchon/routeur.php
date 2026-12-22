@@ -10,20 +10,23 @@
  */
 function correspond(string $motif, string $chemin): ?array
 {
-    // À FAIRE · étape 2 : sans paramètre. Même chemin : []. Sinon : null.
-    //   Indice : explode('/', trim('/equipes/3', '/')) donne ['equipes', '3'].
-    //   Comparez les morceaux du motif et du chemin, un par un.
     // À FAIRE · étape 5 : un morceau du motif entre accolades, comme {id}, accepte
     //   n'importe quel morceau du chemin, et le range dans le tableau : ['id' => '3'].
     //   Indices : str_starts_with(), str_ends_with(), substr($m, 1, -1).
-    a_faire('correspond() dans bouchon/routeur.php : étape 2');
+    return $motif === $chemin ? [] : null;
 }
 
 /** Parcourt la table des routes, renvoie [controleur, parametres] ou null. */
 function trouver(array $routes, string $methode, string $chemin): ?array
 {
-    // À FAIRE · étape 2
-    //   $routes est une liste de [methode, motif, controleur].
-    //   Une route convient si la méthode est la même ET si correspond() ne renvoie pas null.
-    a_faire('trouver() dans bouchon/routeur.php : étape 2');
+    foreach ($routes as [$methode_route, $motif, $controleur]) {
+        if ($methode_route !== $methode) {
+            continue;
+        }
+        $parametres = correspond($motif, $chemin);
+        if ($parametres !== null) {
+            return [$controleur, $parametres];
+        }
+    }
+    return null;
 }

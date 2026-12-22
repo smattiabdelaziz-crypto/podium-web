@@ -23,6 +23,7 @@ function page_404(string $chemin): array
 {
     // PROVISOIRE. À FAIRE · étape 3 : poser cette page dans le gabarit, avec
     //   rendre('404', ['titre' => 'Page introuvable', 'chemin' => $chemin])
+    $chemin = htmlspecialchars($chemin, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     return reponse("<h1>404</h1><p>Rien à l'adresse $chemin.</p>", 404);
 }
 

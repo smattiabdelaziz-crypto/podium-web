@@ -1,7 +1,7 @@
 # Suivi de la partie 1
 
 - T01 — Réponses HTTP — Terminée — Aucune. Afficher le chemin sur /coucou et réussir les deux premiers tests.
-- T02 — Routeur — À faire — T01. Servir / et /equipes, renvoyer 404 sur /coucou.
+- T02 — Routeur — Terminée — T01. Servir / et /equipes, renvoyer 404 sur /coucou.
 - T03 — Gabarit — À faire — T02. Partager menu et CSS, échapper les textes, y compris sur la 404.
 - T04 — Classement — À faire — T03. Afficher Gerland United en tête et vérifier le tri après changement du JSON.
 - T05 — Fiches — À faire — T04. Ouvrir la fiche 3, renvoyer 404 pour 99 et abc.
