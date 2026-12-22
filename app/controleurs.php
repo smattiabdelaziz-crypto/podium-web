@@ -5,12 +5,20 @@
 
 function accueil(array $requete): array
 {
-    return reponse(rendre('bientot', ['titre' => 'Accueil']));
+    $equipes = classement_equipes();
+    return reponse(rendre('accueil', [
+        'titre' => 'Accueil',
+        'nb_equipes' => count($equipes),
+        'leader' => $equipes[0],
+    ]));
 }
 
 function classement(array $requete): array
 {
-    return reponse(rendre('bientot', ['titre' => 'Classement']));
+    return reponse(rendre('classement', [
+        'titre' => 'Classement',
+        'equipes' => classement_equipes(),
+    ]));
 }
 
 function fiche_equipe(array $requete, string $id): array
